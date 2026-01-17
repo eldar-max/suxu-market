@@ -1,0 +1,19 @@
+ @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Inter:wght@400;600&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; }
+        .font-unbounded { font-family: 'Unbounded', sans-serif; }
+        
+        .sushi-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #1a1a1a;
+        }
+        .sushi-card:hover {
+            transform: scale(1.02);
+            border-color: #f97316;
+            box-shadow: 0 10px 30px -10px rgba(249, 115, 22, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #f97316, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }

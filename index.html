@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oishii PRO | Premium Sushi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+</head>
+<body>
+
+    <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-unbounded text-2xl font-bold tracking-tighter">
+                OISHII<span class="text-orange-500">.</span>
+            </div>
+            
+            <nav class="hidden md:flex gap-8 text-sm font-medium uppercase tracking-widest text-gray-400">
+                <a href="#" class="hover:text-orange-500 transition" onclick="filterMenu('all')">Все</a>
+                <a href="#" class="hover:text-orange-500 transition" onclick="filterMenu('rolls')">Роллы</a>
+                <a href="#" class="hover:text-orange-500 transition" onclick="filterMenu('sets')">Сеты</a>
+                <a href="#" class="hover:text-orange-500 transition" onclick="filterMenu('drinks')">Напитки</a>
+            </nav>
+
+            <button onclick="toggleCart()" class="relative p-2 bg-white/5 rounded-full hover:bg-white/10 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-orange-500 text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 text-center">
+        <h2 class="font-unbounded text-4xl md:text-6xl mb-4 uppercase">Выбери свой <span class="gradient-text">дзен</span></h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Премиальные ингредиенты, авторские рецепты и доставка за 30 минут.</p>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="product-grid">
+            </div>
+    </main>
+
+    <div id="cart-modal" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#0a0a0a] p-8 shadow-2xl border-l border-white/10">
+            <h2 class="font-unbounded text-xl mb-8 uppercase">Ваш заказ</h2>
+            <div id="cart-items" class="space-y-6 overflow-y-auto max-h-[60vh] mb-8 pr-2">
+                </div>
+            <div class="border-t border-white/10 pt-6">
+                <div class="flex justify-between text-2xl font-bold mb-8 font-unbounded">
+                    <span>Итого:</span>
+                    <span id="cart-total" class="text-orange-500">0 ₽</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-orange-600 hover:bg-orange-500 py-5 rounded-full font-unbounded text-sm uppercase tracking-widest transition-all active:scale-95">
+                    Оформить доставку
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
